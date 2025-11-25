@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+{
+    Schema::create('manages', function (Blueprint $table) {
+        $table->id();
+
+        // who is responsible
+        $table->foreignId('user_id')
+              ->nullable()
+              ->constrained()
+              ->cascadeOnDelete();
+
+        // optional wakil
+        $table->foreignId('representative_id')
+              ->nullable()
+              ->constrained('representatives')
+              ->cascadeOnDelete();
+
+        // what they manage
+        $table->foreignId('livestock_id')
+              ->constrained('animals')
+              ->cascadeOnDelete();
+
+        $table->foreignId('slot_id')
+              ->nullable()
+              ->constrained('slots')
+              ->cascadeOnDelete();
+
+        $table->timestamps();
+    });
+}
+
+
+    public function down(): void
+    {
+        Schema::dropIfExists('manages');
+    }
+};
+
